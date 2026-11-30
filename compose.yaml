@@ -1,0 +1,10 @@
+name: airbnb-mlops
+services:
+  train:
+    build: ./train
+    env_file: .env
+    volumes:
+      - model-data:/artifacts
+
+volumes:
+  model-data:
