@@ -49,3 +49,18 @@
 1. 01_read_data.ipynb: чтение CSV из S3
 2. 02_training.ipynb: регрессия цены, разбиение, выбираем между Ridge, соседями и деревом по MAE на validation, финальная оценка на test
 3. 03_pipeline.ipynb: итоговый Pipeline (ColumnTransformer + Ridge), сохранение в artifacts/model.pkl. Файл model.pkl в git не храним
+
+## Обучение в Docker
+
+1. `cp .env.example .env` - заполняем переменные окружения.
+
+   Нужные переменные: AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_DEFAULT_REGION,
+   S3_ENDPOINT_URL, S3_BUCKET, S3_KEY. 
+
+   Файл .env в git не попадает.
+
+2. `docker compose up --build` - запустить Docker Desktop и обучение.
+
+   Сервис train читает данные из S3, обучает Pipeline и выводит метрики.
+
+`docker compose run --rm train ls -la /artifacts - посмотреть содержимое тома.
