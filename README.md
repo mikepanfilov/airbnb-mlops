@@ -64,3 +64,18 @@
    Сервис train читает данные из S3, обучает Pipeline и выводит метрики.
 
 `docker compose run --rm train ls -la /artifacts - посмотреть содержимое тома.
+
+## API в Docker
+
+    1. `docker compose up --build` - поднять оба контейнера, сервис train обучает pipeline, сохраняет model.pkl, а затем стартует сервис api, который отдает предсказания.
+
+Пример запроса из корня репозитория:
+
+    curl http://localhost:8000/predict \
+      -H "Content-Type: application/json" \
+      --data-binary @request.json
+
+ответ: {"price":218.28,"model_version":"airbnb-ridge-1"}
+
+проверка сервиса: http://localhost:8000/health
+документация: http://localhost:8000/docs
