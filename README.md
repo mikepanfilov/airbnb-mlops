@@ -7,7 +7,7 @@
 Регрессия: предсказать цену за ночь (price) объявления Airbnb в Лондоне
 по координатам, вместимости, числу комнат и кроватей, району и типу жилья
 
-Модель: Ridge внутри sklearn Pipeline. Метрики: MAE, RMSE, R2.
+Модель: KNeighborsRegressor (5 соседей) внутри sklearn Pipeline. Метрики: MAE, RMSE, R2
 
 ## Структура проекта
 
@@ -68,7 +68,7 @@
 
 1. 01_read_data.ipynb: чтение CSV из S3
 2. 02_training.ipynb: регрессия цены, разбиение по снимкам, выбираем между Ridge, соседями и деревом по MAE на validation, финальная оценка на test
-3. 03_pipeline.ipynb: итоговый Pipeline (ColumnTransformer + Ridge), сохранение в artifacts/model.pkl. Файл model.pkl в git не храним
+3. 03_pipeline.ipynb: итоговый Pipeline (ColumnTransformer + KNN), сохранение в artifacts/model.pkl. Файл model.pkl в git не храним
 
 ## Обучение в Docker
 
