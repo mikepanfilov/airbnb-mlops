@@ -33,8 +33,8 @@
 
 ## Данные
 
-Источник: Inside Airbnb Лондон  снимок за март 2026
-Файл: s3://mlops26-course-bucket/prepared/train.csv
+Источник: Inside Airbnb Лондон, три снимка 2026 года: март, июнь, сентябрь
+Файл: s3://mlops26-course-bucket/prepared/listings.csv
 Хранилище: Yandex Object Storage, endpoint https://storage.yandexcloud.net, регион ru-central1.
 
 ## Ключи доступа
@@ -49,7 +49,7 @@
 
 ## Локальная копия данных
 
-Запасная копия того же CSV должна лежать в data/train.csv. В git ее нет.
+Запасная копия того же CSV должна лежать в data/listings.csv
 Скачать ее можно в ноутбуке, если добавить временную ячейку после ячейки с настройками:
 
     LOCAL_PATH.parent.mkdir(exist_ok=True)
