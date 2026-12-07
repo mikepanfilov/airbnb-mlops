@@ -78,6 +78,7 @@
    S3_ENDPOINT_URL, S3_BUCKET, S3_KEY. 
 
    Файл .env в git не попадает.
+   для запуска на другом файле с тем же форматом поменяйте S3_KEY в .env
 
 2. `docker compose up --build` - запустить Docker Desktop и обучение.
 
