@@ -8,9 +8,8 @@ import boto3
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
-from sklearn.linear_model import Ridge
+from sklearn.neighbors import KNeighborsRegressor
 from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_error
-from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
@@ -41,8 +40,7 @@ def build_pipeline(numeric_columns):
         ("numbers", numeric_pipeline, numeric_columns),
         ("category", categorical_pipeline, CATEGORY_COLUMNS)
     ], remainder="drop")
-    return Pipeline([("prepare", preprocessor), ("model", Ridge())])
-
+    return Pipeline([("prepare", preprocessor), ("model", KNeighborsRegressor(n_neighbors=5))])
 
 def metric_row(model, features, answers):
     pred = model.predict(features)
@@ -56,13 +54,16 @@ def main():
     parser.add_argument("--output-dir", default="/artifacts")
     args = parser.parse_args()
 
-    data = read_s3_csv()
-    X = data.drop(columns=DROP_COLUMNS)
-    y = data["price"]
-    X_train, X_rest, y_train, y_rest = train_test_split(X, y, test_size=0.4, random_state=42)
-    X_val, X_test, y_val, y_test = train_test_split(X_rest, y_rest, test_size=0.5, random_state=42)
+    data = read_s3_csv().drop_duplicates()
+    dates = sorted(data["snapshot_date"].unique())
+    train = data[data["snapshot_date"] == dates[0]]
+    val = data[data["snapshot_date"] == dates[1]]
+    test = data[data["snapshot_date"] == dates[2]]
+    X_train, y_train = train.drop(columns=DROP_COLUMNS), train["price"]
+    X_val, y_val = val.drop(columns=DROP_COLUMNS), val["price"]
+    X_test, y_test = test.drop(columns=DROP_COLUMNS), test["price"]
 
-    numeric_columns = [column for column in X.columns if column not in CATEGORY_COLUMNS]
+    numeric_columns = [column for column in X_train.columns if column not in CATEGORY_COLUMNS]
     pipeline = build_pipeline(numeric_columns)
     pipeline.fit(X_train, y_train)
 
