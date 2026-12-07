@@ -37,6 +37,8 @@
 Файл: s3://mlops26-course-bucket/prepared/listings.csv
 Хранилище: Yandex Object Storage, endpoint https://storage.yandexcloud.net, регион ru-central1.
 
+Деление: март train, июнь validation, сентябрь test - без дублирования
+
 ## Ключи доступа
 
 1. Создайть в корне репозитория файл secretkeys.py с двумя переменными
@@ -65,7 +67,7 @@
 ## Ноутбуки
 
 1. 01_read_data.ipynb: чтение CSV из S3
-2. 02_training.ipynb: регрессия цены, разбиение, выбираем между Ridge, соседями и деревом по MAE на validation, финальная оценка на test
+2. 02_training.ipynb: регрессия цены, разбиение по снимкам, выбираем между Ridge, соседями и деревом по MAE на validation, финальная оценка на test
 3. 03_pipeline.ipynb: итоговый Pipeline (ColumnTransformer + Ridge), сохранение в artifacts/model.pkl. Файл model.pkl в git не храним
 
 ## Обучение в Docker
