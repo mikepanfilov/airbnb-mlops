@@ -8,7 +8,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel, ConfigDict, Field
 
 MODEL_PATH = Path(os.environ.get("MODEL_PATH", "/artifacts/model.pkl"))
-MODEL_VERSION = "airbnb-ridge-1"
+MODEL_VERSION = "airbnb-knn-1"
 
 
 @asynccontextmanager

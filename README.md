@@ -96,7 +96,7 @@
       -H "Content-Type: application/json" \
       --data-binary @request.json
 
-ответ: {"price":218.28,"model_version":"airbnb-ridge-1"}
+ответ: {"price":155.22,"model_version":"airbnb-knn-1"}
 
 проверка сервиса: http://localhost:8000/health
 документация: http://localhost:8000/docs
