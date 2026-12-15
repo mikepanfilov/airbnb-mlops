@@ -6,3 +6,7 @@ data/
 .DS_Store
 secretkeys.py
 artifacts/
+
+mlflow.db
+mlruns/
+mlartifacts/
