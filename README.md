@@ -69,6 +69,7 @@
 1. 01_read_data.ipynb: чтение CSV из S3
 2. 02_training.ipynb: регрессия цены, разбиение по снимкам, выбираем между Ridge, соседями и деревом по MAE на validation, финальная оценка на test
 3. 03_pipeline.ipynb: итоговый Pipeline (ColumnTransformer + KNN), сохранение в artifacts/model.pkl. Файл model.pkl в git не храним
+4. 04_mlflow.ipynb: эксперименты с MLflow, сравнение числа соседей
 
 ## Обучение в Docker
 
@@ -100,3 +101,12 @@
 
 проверка сервиса: http://localhost:8000/health
 документация: http://localhost:8000/docs
+
+## MLflow
+
+`04_mlflow.ipynb` - три запуска KNN с n_neighbors 5, 10 и 20. В каждом запуске логируются n_neighbors, метрики на validation и test и весь Pipeline как артефакт. Ключи S3 ноутбук теперь берет из .env через python-dotenv, как и Docker.
+
+Хранилище локальное: mlflow.db и папка mlruns рядом с ноутбуком, в git их нет.
+Просмотр в браузере по желанию:
+
+    mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000

@@ -27,7 +27,7 @@ def read_s3_csv():
     return pd.read_csv(response["Body"], dtype={"listing_id": str})
 
 
-def build_pipeline(numeric_columns):
+def build_pipeline(numeric_columns, n_neighbors=5):
     numeric_pipeline = Pipeline([
         ("fill", SimpleImputer(strategy="median")),
         ("scale", StandardScaler())
@@ -40,7 +40,7 @@ def build_pipeline(numeric_columns):
         ("numbers", numeric_pipeline, numeric_columns),
         ("category", categorical_pipeline, CATEGORY_COLUMNS)
     ], remainder="drop")
-    return Pipeline([("prepare", preprocessor), ("model", KNeighborsRegressor(n_neighbors=5))])
+    return Pipeline([("prepare", preprocessor), ("model", KNeighborsRegressor(n_neighbors=n_neighbors))])
 
 def metric_row(model, features, answers):
     pred = model.predict(features)
