@@ -123,3 +123,9 @@
 - test_pipeline.py: заполнение пропусков и число предсказаний
 - test_artifact.py: прогнозы совпадают
 - test_api.py: POST /predict через FastAPI TestClient
+
+## CI
+
+GitHub Actions запускает тесты на каждый push или pull request
+
+Внутри .github/workflows/tests.yml ставит Python 3.11, зависимости из requirements-dev.txt и выполняет `python -m pytest -q`
