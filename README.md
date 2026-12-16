@@ -110,3 +110,16 @@
 Просмотр в браузере по желанию:
 
     mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000
+
+## Тесты
+
+Тесты лежат в папке tests
+маленький набор данных собран в tests/conftest.py, клиент S3 подменяется
+
+    uv pip install -r requirements-dev.txt
+    python -m pytest -v
+
+- test_data.py: чтение CSV из S3
+- test_pipeline.py: заполнение пропусков и число предсказаний
+- test_artifact.py: прогнозы совпадают
+- test_api.py: POST /predict через FastAPI TestClient

@@ -42,6 +42,11 @@ def build_pipeline(numeric_columns, n_neighbors=5):
     ], remainder="drop")
     return Pipeline([("prepare", preprocessor), ("model", KNeighborsRegressor(n_neighbors=n_neighbors))])
 
+def split_by_snapshot(data):
+    data = data.drop_duplicates()
+    dates = sorted(data["snapshot_date"].unique())
+    return [data[data["snapshot_date"] == date] for date in dates]
+
 def metric_row(model, features, answers):
     pred = model.predict(features)
     return {"mae": round(mean_absolute_error(answers, pred), 2),
@@ -54,11 +59,8 @@ def main():
     parser.add_argument("--output-dir", default="/artifacts")
     args = parser.parse_args()
 
-    data = read_s3_csv().drop_duplicates()
-    dates = sorted(data["snapshot_date"].unique())
-    train = data[data["snapshot_date"] == dates[0]]
-    val = data[data["snapshot_date"] == dates[1]]
-    test = data[data["snapshot_date"] == dates[2]]
+    train, val, test = split_by_snapshot(read_s3_csv())
+
     X_train, y_train = train.drop(columns=DROP_COLUMNS), train["price"]
     X_val, y_val = val.drop(columns=DROP_COLUMNS), val["price"]
     X_test, y_test = test.drop(columns=DROP_COLUMNS), test["price"]
