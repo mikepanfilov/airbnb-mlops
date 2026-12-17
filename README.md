@@ -129,3 +129,19 @@
 GitHub Actions запускает тесты на каждый push или pull request
 
 Внутри .github/workflows/tests.yml ставит Python 3.11, зависимости из requirements-dev.txt и выполняет `python -m pytest -q`
+
+## Streamlit
+
+В приложении сравниваем прогнозы модели на базовой (июнь) и новой (сентябрь) выборках
+Показывает число объектов, средний и медианный прогноз, статистики,
+распределение прогнозов и средний прогноз по типу жилья.
+
+Готовые CSV лежат в predictions/
+
+    streamlit run app.py
+
+Свои CSV можно загрузить в боковой панели (столбец prediction)
+
+Пересоздать CSV из S3 (нужен .env с ключами):
+
+    python make_predictions.py
