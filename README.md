@@ -70,6 +70,7 @@
 2. 02_training.ipynb: регрессия цены, разбиение по снимкам, выбираем между Ridge, соседями и деревом по MAE на validation, финальная оценка на test
 3. 03_pipeline.ipynb: итоговый Pipeline (ColumnTransformer + KNN), сохранение в artifacts/model.pkl. Файл model.pkl в git не храним
 4. 04_mlflow.ipynb: эксперименты с MLflow, сравнение числа соседей
+5. 05_statistics.ipynb:    статистическое сравнение Ridge и соседей
 
 ## Обучение в Docker
 
@@ -145,3 +146,16 @@ GitHub Actions запускает тесты на каждый push или pull 
 Пересоздать CSV из S3 (нужен .env с ключами):
 
     python make_predictions.py
+
+## Дополнительное задание: статистика
+
+05_statistics.ipynb сравнивает Ridge и соседей (k=5) на сентябре
+Парный bootstrap по объявлениям - 10 000 выборок
+
+| | MAE | 95% интервал |
+|---|---|---|
+| Ridge | 111.42 | 102.37 - 122.67 |
+| Соседи | 102.51 | 93.98 - 112.47 |
+| Разница | 8.91 | 4.56 - 13.20 |
+
+p-value < 0.0001 - рекомендуем KNN, поскольку значимо точнее Ridge
